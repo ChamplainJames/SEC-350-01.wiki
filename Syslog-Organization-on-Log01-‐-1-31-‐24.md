@@ -1,5 +1,5 @@
 First Configs
-'''
+"""
 set interfaces ethernet eth0 address '10.0.17.140/24'
 set interfaces ethernet eth0 description 'SEC350-WAN'
 set interfaces ethernet eth1 address '172.16.50.2/29'
@@ -18,4 +18,4 @@ set service ssh listen-address '0.0.0.0'
 set system console device ttyS0 speed '115200'
 set system host-name 'fw01-james'
 set system name-server '10.0.17.2'
-'''
+"""
