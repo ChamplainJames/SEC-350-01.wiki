@@ -1,6 +1,6 @@
 # FW01 CONFIG
-* * set firewall name DMZ-to-LAN default-action 'drop'
-* * set firewall name DMZ-to-LAN enable-default-log
+* set firewall name DMZ-to-LAN default-action 'drop'
+* set firewall name DMZ-to-LAN enable-default-log
 * set firewall name DMZ-to-LAN rule 1 action 'accept'
 * set firewall name DMZ-to-LAN rule 1 state established 'enable'
 * set firewall name DMZ-to-LAN rule 10 action 'accept'
@@ -32,11 +32,18 @@
 * set firewall name LAN-to-WAN rule 1 action 'accept'
 * set firewall name WAN-to-DMZ default-action 'drop'
 * set firewall name WAN-to-DMZ enable-default-log
+* set firewall name WAN-to-DMZ rule 1 action 'accept'
+* set firewall name WAN-to-DMZ rule 1 state established 'enable'
 * set firewall name WAN-to-DMZ rule 10 action 'accept'
 * set firewall name WAN-to-DMZ rule 10 description 'Allow HTTP from WAN to DMZ'
 * set firewall name WAN-to-DMZ rule 10 destination address '172.16.50.3'
 * set firewall name WAN-to-DMZ rule 10 destination port '80'
 * set firewall name WAN-to-DMZ rule 10 protocol 'tcp'
+* set firewall name WAN-to-DMZ rule 20 action 'accept'
+* set firewall name WAN-to-DMZ rule 20 description 'Allow SSH from WAN to DMZ'
+* set firewall name WAN-to-DMZ rule 20 destination address '172.16.50.4'
+* set firewall name WAN-to-DMZ rule 20 destination port '22'
+* set firewall name WAN-to-DMZ rule 20 protocol 'tcp'
 * set firewall name WAN-to-LAN default-action 'drop'
 * set firewall name WAN-to-LAN enable-default-log
 * set firewall name WAN-to-LAN rule 1 action 'accept'
@@ -44,9 +51,21 @@
 * set interfaces ethernet eth0 address '10.0.17.125/24'
 * set interfaces ethernet eth0 description 'SEC350-WAN'
 * set interfaces ethernet eth1 address '172.16.50.2/29'
-* set interfaces ethernet eth1 description 'OLIVER-DMZ'
+* set interfaces ethernet eth1 description 'JAMES-DMZ'
 * set interfaces ethernet eth2 address '172.16.150.2/24'
-* set interfaces ethernet eth2 description 'OLIVER-LAN'
+* set interfaces ethernet eth2 description 'JAMES-LAN'
+* set nat destination rule 10 description 'HTTP->WEB01'
+* set nat destination rule 10 destination port '80'
+* set nat destination rule 10 inbound-interface 'eth0'
+* set nat destination rule 10 protocol 'tcp'
+* set nat destination rule 10 translation address '172.16.50.3'
+* set nat destination rule 10 translation port '80'
+* set nat destination rule 20 description 'WAN->JUMP'
+* set nat destination rule 20 destination port '22'
+* set nat destination rule 20 inbound-interface 'eth0'
+* set nat destination rule 20 protocol 'tcp'
+* set nat destination rule 20 translation address '172.16.50.4'
+* set nat destination rule 20 translation port '22'
 * set nat source rule 10 description 'NAT FROM DMZ to WAN'
 * set nat source rule 10 outbound-interface 'eth0'
 * set nat source rule 10 source address '172.16.50.0/29'
@@ -67,10 +86,9 @@
 * set service dns forwarding listen-address '172.16.50.2'
 * set service dns forwarding listen-address '172.16.150.2'
 * set service dns forwarding system
-* set service ssh listen-address '0.0.0.0'
-* set system host-name 'fw01-oliver'
+* set service ssh listen-address '172.16.150.2'
+* set system host-name 'fw01-james'
 * set system name-server '10.0.17.2'
-* set system syslog host 172.16.50.5 facility authpriv
 * set zone-policy zone DMZ from LAN firewall name 'LAN-to-DMZ'
 * set zone-policy zone DMZ from WAN firewall name 'WAN-to-DMZ'
 * set zone-policy zone DMZ interface 'eth1'
@@ -80,3 +98,5 @@
 * set zone-policy zone WAN from DMZ firewall name 'DMZ-to-WAN'
 * set zone-policy zone WAN from LAN firewall name 'LAN-to-WAN'
 * set zone-policy zone WAN interface 'eth0'
+
+# 
