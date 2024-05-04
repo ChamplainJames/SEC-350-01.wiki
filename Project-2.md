@@ -1,7 +1,7 @@
 
 
-* # Installation:
-* # On Edge01:
+ # Installation:
+ # On Edge01:
 * set interfaces wireguard wg0 address '10.0.99.1/24'
 * set interfaces wireguard wg0 peer traveler-andy allowed-ips '10.0.99.100/32'
 * set interfaces wireguard wg0 peer traveler-andy public-key (pub key)
@@ -15,7 +15,7 @@
 * Set up these following configurations to allow connection between your virtual machine and the VPN (Wireguard)
 * Once it's complete, hit activate:
 * image
-* # On Edge01:
+ # On Edge01:
 * set firewall name VPN-TO-LAN
 * set firewall name VPN-TO-LAN default-action drop
 * set firewall name VPN-TO-LAN enable-default-log
@@ -27,7 +27,7 @@
 * set firewall name LAN-TO-VPN enable-default-log
 * set firewall name LAN-TO-VPN rule 1 action accept
 * set firewall name LAN-TO-VPN state established enable
-* ## On FW-MGMT:
+ ## On FW-MGMT:
 * set firewall name LAN-TO-MGMT rule 30
 * set firewall name LAN-TO-MGMT rule 30 action accept
 * set firewall name LAN-TO-MGMT rule 30 destination address 172.16.200.11
